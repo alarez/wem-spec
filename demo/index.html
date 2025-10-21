@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="web-eco-mode" content="supported; v=0.1">
+  <title>WEM Demo — Web Eco‑Mode (v0.1)</title>
+  <link rel="stylesheet" href="css/wem-demo.css">
+</head>
+<body>
+  <!--
+    This document demonstrates the minimal interoperability for Web Eco‑Mode (WEM) v0.1.
+    It includes UI controls and multiple illustrative components showing non‑normative effects
+    when Eco‑Mode is enabled (reduced motion, asset degradation, paused media, stopped polling).
+  -->
+  <header class="site-header">
+    <div class="title-wrap">
+      <h1>WEM Demo — Web Eco‑Mode (v0.1)</h1>
+      <span id="statusBadge" class="badge">Status: Off</span>
+    </div>
+    <div class="actions">
+      <button id="toggleBtn" class="btn">Enable Eco‑Mode</button>
+    </div>
+  </header>
+
+  <main class="grid">
+    <section class="card">
+      <h2>Purpose of this demo</h2>
+      <p class="muted">
+        This page implements the <em>discovery</em> meta, the <em>activation API</em>, and
+        <em>non‑normative</em> visual/network effects to illustrate WEM’s intent.
+      </p>
+      <ul>
+        <li><strong>Discovery:</strong> <code>&lt;meta name="web-eco-mode" content="supported; v=0.1"&gt;</code></li>
+        <li><strong>Activation API:</strong> <code>window.enableWebEcoMode()</code> / <code>window.disableWebEcoMode()</code></li>
+        <li><strong>Effects:</strong> reduced motion, image quality swap, paused autoplay video, stopped polling</li>
+        <li><strong>Persistence:</strong> localStorage remembers the user’s choice</li>
+      </ul>
+      <p class="muted">All effects here are illustrative and not mandated by the spec.</p>
+    </section>
+
+    <section class="card">
+      <h2>Animation example</h2>
+      <p class="muted">The animated element below stops moving in Eco‑Mode to reduce GPU/CPU usage.</p>
+      <div class="frame">
+        <div id="floatBox" class="floaty"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Image quality swap</h2>
+      <p class="muted">Eco‑Mode swaps the image to a lower‑resolution variant to reduce bandwidth.</p>
+      <div class="frame">
+        <img id="demoImg"
+             alt="Abstract mountains placeholder"
+             data-src-high="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1280 720'><defs><linearGradient id='g' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%238ee'/><stop offset='1' stop-color='%23cfe8ff'/></linearGradient></defs><rect width='100%25' height='100%25' fill='url(%23g)'/><circle cx='240' cy='190' r='120' fill='%23fff' opacity='0.7'/><path d='M0,600 L240,370 L460,520 L640,320 L920,580 L1280,520 L1280,720 L0,720Z' fill='%237cc' /></svg>"
+             data-src-low="data:image/svg+xml;utf8,<?xml version='1.0' encoding='UTF-8'?><svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 360'><rect width='100%25' height='100%25' fill='%2399ccdd'/><path d='M0,300 L120,185 L230,260 L320,160 L460,290 L640,260 L640,360 L0,360Z' fill='%2370aabf' /></svg>"
+             src=""
+        />
+      </div>
+      <div class="stacked">
+        <span id="imgQual" class="badge">Image: High‑res</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Autoplay video</h2>
+      <p class="muted">
+        When Eco‑Mode is enabled, autoplay is paused. This illustrates media restraint for energy and data saving.
+      </p>
+      <div class="frame frame-43">
+        <video id="demoVideo" muted loop playsinline autoplay>
+          <!-- For portability, no media source is embedded. The demo toggles play/pause state and status. -->
+        </video>
+        <p class="overlay-note muted">(Demo toggles play/pause state without an actual media source.)</p>
+      </div>
+      <div class="stacked">
+        <span id="videoStatus" class="badge">Video: Playing</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Network polling</h2>
+      <p class="muted">
+        A simulated polling loop makes a “request” every 2 seconds. Eco‑Mode stops the loop to lower network and compute usage.
+      </p>
+      <pre id="log" class="log"></pre>
+      <div class="stacked">
+        <span id="pollStatus" class="badge">Polling: On</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/wem-demo.js"></script>
+</body>
+</html>
